@@ -1,0 +1,19 @@
+# --- Why mediapipe is pinned -------------------------------------------------
+# MediaPipe REMOVED the legacy solutions API (mp.solutions) in 0.10.31.
+# Versions 0.10.31, 0.10.35 and 1.0.x install fine and then fail at runtime with:
+#     AttributeError: module 'mediapipe' has no attribute 'solutions'
+# 0.10.21 is the last release that still ships mediapipe/python/solutions/hands.py.
+# It has a cp312 wheel, so it works on Python 3.12 -- the Python version was never
+# the problem, the mediapipe version is. Do NOT "upgrade" this pin.
+mediapipe==0.10.21
+
+# mediapipe already depends on opencv-contrib-python (a superset of opencv-python).
+# Installing opencv-python as well would put two packages on disk that both provide
+# the `cv2` module, which shadow each other. Listing only the contrib build.
+opencv-contrib-python
+
+pyautogui
+pygetwindow
+
+# numpy and protobuf are deliberately NOT listed: mediapipe 0.10.21 pins
+# numpy<2 and protobuf<5,>=4.25.3 itself. Let its pins win.
