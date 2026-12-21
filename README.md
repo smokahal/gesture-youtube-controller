@@ -281,13 +281,3 @@ never the problem, the mediapipe version is. It also pins `numpy<2` and
 `requirements.txt` lists `opencv-contrib-python` and not `opencv-python`,
 because mediapipe depends on the contrib build already and installing both puts
 two packages providing `cv2` on disk, where they shadow each other.
-
----
-
-## Limitations
-
-- One hand at a time (`max_num_hands=1`)
-- Static poses only — no swipes or motion gestures
-- Needs reasonable lighting; a dark room forces the camera into long exposures,
-  which lowers the frame rate
-- Volume controls system volume rather than YouTube's own slider
